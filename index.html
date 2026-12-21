@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Southern Cross Marketing &amp; Management · Orange River fruit for the world's finest tables</title>
+<meta name="description" content="Grower-led marketing and export for South African table grapes, dates, apples and pears. On UK, European and Scandinavian shelves before Christmas.">
+<meta name="theme-color" content="#111412">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23353535'/><path d='M16 5l2.2 8.8L27 16l-8.8 2.2L16 27l-2.2-8.8L5 16l8.8-2.2z' fill='%23fff'/><path d='M3 3c5 0 8 2 8 6-5 0-8-2-8-6z' fill='%238DC63F'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="scrollcraft.css">
+<style>
+  :root {
+    --sc-canvas:     #111412;
+    --sc-surface:    #1a1e1b;
+    --sc-ink:        #f4f2ec;
+    --sc-ink-soft:   #a9ada5;
+    --sc-accent:     #8dc63f;
+    --sc-accent-ink: #0f140b;
+    --sc-font-display: "Fraunces", Georgia, serif;
+    --sc-font-text:    "Lato", system-ui, sans-serif;
+
+    --paper: #f3f1ea;
+    --paper-2: #e9e6dc;
+    --paper-ink: #1c201d;
+    --paper-soft: #5d625b;
+    --line-dark: rgba(28, 32, 29, .14);
+    --line-light: rgba(244, 242, 236, .14);
+    --gold-light: #f2c46d;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--sc-canvas); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .sc-display { font-weight: 400; font-variation-settings: "opsz" 120; }
+  .sc-display em { font-style: italic; font-weight: 300; color: var(--sc-accent); }
+  .muted { color: var(--sc-ink-soft); }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: .6rem;
+    padding: .95rem 1.5rem; border-radius: 999px;
+    font: 700 .82rem/1 var(--sc-font-text); letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: background-color .3s var(--sc-ease-out), color .3s var(--sc-ease-out), border-color .3s var(--sc-ease-out), transform .3s var(--sc-ease-out);
+  }
+  .btn svg { width: 1rem; height: 1rem; transition: transform .3s var(--sc-ease-out); }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn--solid { background: var(--sc-accent); color: var(--sc-accent-ink); box-shadow: 0 10px 30px -12px rgba(141, 198, 63, .55); }
+  .btn--solid:hover { background: #9fd651; }
+  .btn--ghost { border-color: rgba(244, 242, 236, .35); color: var(--sc-ink); }
+  .btn--ghost:hover { border-color: var(--sc-ink); }
+  .btn--ink { background: var(--paper-ink); color: var(--paper); }
+  .btn--ink:hover { background: #000; }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--sc-accent); outline-offset: 3px; }
+
+  /* ---------- header ---------- */
+  .site-bar {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem;
+    padding: 1.1rem var(--sc-gutter);
+    transition: background-color .4s var(--sc-ease-out), padding .4s var(--sc-ease-out), box-shadow .4s var(--sc-ease-out);
+  }
+  .site-bar.is-solid { background: rgba(17, 20, 18, .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); padding-block: .7rem; box-shadow: 0 1px 0 var(--line-light); }
+  .site-bar__mark img { height: 40px; width: auto; }
+  .site-bar nav { display: flex; gap: 2rem; }
+  .site-bar nav a { text-decoration: none; font-size: .86rem; letter-spacing: .04em; color: rgba(244, 242, 236, .78); transition: color .25s; }
+  .site-bar nav a:hover { color: #fff; }
+  .site-bar .btn { padding: .75rem 1.2rem; font-size: .74rem; }
+  .site-bar .btn { white-space: nowrap; }
+  @media (max-width: 960px) { .site-bar nav { display: none; } .site-bar__mark img { height: 30px; } }
+  @media (max-width: 420px) { .site-bar { gap: .8rem; } .site-bar .btn { padding: .65rem .9rem; font-size: .66rem; letter-spacing: .05em; } .site-bar__mark img { height: 26px; } }
+
+  /* ---------- 1 hero: four planes ---------- */
+  .hero__plane { position: absolute; inset: 0; will-change: transform; }
+  /* The photo is a wide banner, so the sky is its own plane and the land sits on it at native sharpness. */
+  .hero__sky { background: #16202b; }
+  .hero__back { inset: 0 0 -8% 0; }
+  .hero__land {
+    position: absolute; bottom: 0; left: 50%;
+    width: max(140vw, 190svh); aspect-ratio: 1920 / 662;
+    translate: -50% 0;
+    transform-origin: 50% 100%;
+    transform: scale(calc(1.06 - var(--sc-p, 0) * .06));
+  }
+  /* sky continues the photo's own sky upward, colour-matched at the seam */
+  .hero__land::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 84%; height: 140svh;
+    background: linear-gradient(to top, #8fbbe8 0%, #7ea9d8 14%, #5a83b0 34%, #33506f 60%, #16202b 100%);
+  }
+  .hero__land img {
+    position: relative; width: 100%; height: 100%; max-width: none;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+            mask-image: linear-gradient(to bottom, transparent 0%, #000 16%);
+    filter: saturate(1.06) contrast(1.04);
+  }
+  .hero__sun {
+    background:
+      radial-gradient(55% 50% at 80% 6%, rgba(255, 210, 140, .28), transparent 70%),
+      linear-gradient(180deg, rgba(10, 14, 20, .6) 0%, rgba(10, 14, 20, 0) 24%);
+  }
+  .hero__shade {
+    background:
+      radial-gradient(70% 60% at 12% 82%, rgba(12, 15, 13, .78) 0%, rgba(12, 15, 13, .4) 50%, rgba(12, 15, 13, 0) 80%),
+      linear-gradient(0deg, rgba(12, 15, 13, .85) 0%, rgba(12, 15, 13, 0) 34%);
+  }
+  .hero__copy { position: absolute; z-index: 3; left: var(--sc-gutter); bottom: clamp(3.5rem, 13vh, 9rem); max-width: min(44rem, 62vw); }
+  .hero__copy h1 { font-size: clamp(2.7rem, 5.6vw, 5.4rem); line-height: 1.02; letter-spacing: -.02em; }
+  .hero__copy p { margin-top: 1.4rem; max-width: 34rem; font-size: clamp(1.02rem, 1.25vw, 1.2rem); line-height: 1.55; color: rgba(244, 242, 236, .86); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.2rem; }
+  .hero__fruit { position: absolute; z-index: 4; pointer-events: none; }
+  .hero__fruit img { width: 100%; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .55)) saturate(1.05) brightness(1.02); }
+  .hero__fruit--grapes { width: clamp(300px, 38vw, 640px); right: -3vw; bottom: 3vh; rotate: -8deg; }
+  .hero__fruit--dates { width: clamp(150px, 15vw, 250px); right: 31vw; bottom: 6vh; rotate: 10deg; opacity: .95; filter: blur(.4px); z-index: 2; }
+  .hero__fruit--dates img { filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .55)) brightness(.92); }
+  .hero__credit { position: absolute; z-index: 5; right: var(--sc-gutter); top: 50%; translate: 0 -50%; writing-mode: vertical-rl; font-size: .7rem; letter-spacing: .3em; text-transform: uppercase; color: rgba(244, 242, 236, .55); }
+  @media (max-width: 760px) {
+    .hero__copy { max-width: none; right: var(--sc-gutter); bottom: 2.6rem; }
+    .hero__shade { background: linear-gradient(0deg, rgba(12, 15, 13, .95) 0%, rgba(12, 15, 13, .7) 45%, rgba(12, 15, 13, 0) 75%); }
+    .hero__land { left: 38%; }
+    .hero__fruit--grapes { width: 54vw; right: -8vw; bottom: auto; top: 3vh; rotate: -10deg; }
+    .hero__fruit--dates { display: none; }
+    .hero__credit { display: none; }
+  }
+
+  /* ---------- 2 story: paper ground ---------- */
+  .story { background: var(--paper); color: var(--paper-ink); position: relative; z-index: 2; }
+  .story .sc-wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(2.5rem, 6vw, 7rem); align-items: start; }
+  .story__label { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: #5a8a1f; font-weight: 700; }
+  .story h2 { font-size: clamp(2.2rem, 4.2vw, 4rem); line-height: 1.06; margin-top: 1.2rem; letter-spacing: -.015em; }
+  .story h2 em { color: #4f7f17; }
+  .story__body { margin-top: 2rem; display: grid; gap: 1.1rem; font-size: 1.08rem; line-height: 1.7; color: var(--paper-soft); max-width: 36rem; }
+  .story__body strong { color: var(--paper-ink); font-weight: 700; }
+  .timeline { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-dark); }
+  .timeline div { padding: 1.3rem 1.2rem 0 0; }
+  .timeline b { display: block; font: 400 clamp(2rem, 3.2vw, 2.9rem)/1 var(--sc-font-display); color: var(--paper-ink); font-variant-numeric: lining-nums; }
+  .timeline span { display: block; margin-top: .6rem; font-size: .88rem; line-height: 1.45; color: var(--paper-soft); }
+  .story__media { position: relative; height: clamp(520px, 78vh, 820px); }
+  .story__frame { position: absolute; overflow: hidden; border-radius: 4px; box-shadow: 0 30px 60px -30px rgba(28, 32, 29, .55); }
+  .story__frame img { width: 100%; height: 100%; object-fit: cover; }
+  .story__frame--a { inset: 0 0 22% 14%; }
+  .story__frame--b { width: 52%; height: 38%; left: 0; bottom: 0; border: 8px solid var(--paper); }
+  .story__frame--a figcaption { position: absolute; left: 1rem; bottom: .9rem; font-size: .74rem; letter-spacing: .12em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  @media (max-width: 860px) {
+    .story .sc-wrap { grid-template-columns: 1fr; }
+    .story__media { height: 480px; }
+    .timeline { grid-template-columns: 1fr 1fr 1fr; }
+  }
+
+  /* ---------- 3 producers: pan rail ---------- */
+  .producers .sc-stage { background: var(--sc-canvas); display: flex; align-items: center; }
+  .rail { display: flex; align-items: stretch; gap: clamp(1.2rem, 2.4vw, 2.4rem); padding-inline: var(--sc-gutter); width: max-content; }
+  .rail__lead { width: min(30rem, 82vw); align-self: center; padding-right: 2rem; }
+  .rail__lead h2 { font-size: clamp(2.2rem, 4vw, 3.8rem); line-height: 1.04; }
+  .rail__lead p { margin-top: 1.4rem; color: var(--sc-ink-soft); font-size: 1.05rem; line-height: 1.65; max-width: 26rem; }
+  .farm { width: clamp(280px, 27vw, 400px); display: flex; flex-direction: column; }
+  .farm__img { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 4px; position: relative; box-shadow: 0 30px 50px -28px rgba(0,0,0,.8); }
+  .farm__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 1.2s var(--sc-ease-out); }
+  .farm:hover .farm__img img { transform: scale(1.1); }
+  .farm__img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,12,11,.55), transparent 45%); }
+  .farm__where { position: absolute; left: 1rem; bottom: .9rem; z-index: 1; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.88); }
+  .farm h3 { margin: 1.3rem 0 0; font: 400 1.6rem/1.15 var(--sc-font-display); }
+  .farm p { margin: .6rem 0 0; color: var(--sc-ink-soft); font-size: .95rem; line-height: 1.6; }
+  .farm__cert { margin-top: auto; padding-top: 1rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--sc-accent); }
+
+  /* ---------- 4 season: the signature ---------- */
+  .season .sc-stage { background: radial-gradient(90% 70% at 70% 30%, #1d231d 0%, var(--sc-canvas) 70%); }
+  .season__grid {
+    position: absolute; inset: 0; padding: clamp(5rem, 11vh, 7.5rem) var(--sc-gutter) clamp(1.6rem, 5vh, 3rem);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; gap: clamp(1rem, 3vh, 2.2rem) clamp(2rem, 5vw, 5rem);
+  }
+  .season__readout { align-self: center; }
+  .season__kicker { font-size: .75rem; letter-spacing: .24em; text-transform: uppercase; color: var(--sc-ink-soft); }
+  .season__week { display: flex; align-items: baseline; gap: 1rem; margin-top: .6rem; }
+  .season__week { white-space: nowrap; }
+  .season__week b { font: 300 clamp(4.5rem, 9.5vw, 9rem)/.9 var(--sc-font-display); letter-spacing: -.03em; font-variant-numeric: tabular-nums lining-nums; transition: color .5s var(--sc-ease-out); }
+  .season__week span { font: 400 clamp(1.1rem, 1.6vw, 1.5rem)/1 var(--sc-font-display); font-style: italic; color: var(--sc-ink-soft); }
+  .season__line { margin-top: 1.4rem; max-width: 30rem; min-height: 5.4em; font-size: clamp(1.05rem, 1.35vw, 1.28rem); line-height: 1.55; color: rgba(244,242,236,.9); }
+  .season__line .flip { display: block; animation: lineIn .6s var(--sc-ease-out) both; }
+  @keyframes lineIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .season.is-xmas .season__week b { color: var(--gold-light); }
+  .season__stamp {
+    display: inline-flex; align-items: center; gap: .55rem; margin-top: 1.2rem; padding: .55rem .95rem; border-radius: 999px;
+    border: 1px solid rgba(242,196,109,.5); color: var(--gold-light); font-size: .74rem; letter-spacing: .18em; text-transform: uppercase;
+    opacity: 0; transform: translateY(8px); transition: opacity .5s var(--sc-ease-out), transform .5s var(--sc-ease-out);
+  }
+  .season.is-xmas .season__stamp { opacity: 1; transform: none; }
+  .season__stamp svg { width: .95rem; height: .95rem; }
+  .season__visual { position: relative; align-self: stretch; min-height: 0; }
+  .season__visual figure { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; opacity: 0; transform: scale(.96) translateY(14px); transition: opacity .8s var(--sc-ease-out), transform 1s var(--sc-ease-out); }
+  .season__visual figure.on { opacity: 1; transform: none; }
+  .season__visual .photo { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; box-shadow: 0 40px 70px -40px rgba(0,0,0,.9); }
+  .season__visual .cut { max-width: 92%; max-height: 92%; object-fit: contain; filter: drop-shadow(0 30px 34px rgba(0,0,0,.6)); }
+  .season__visual figcaption { position: absolute; right: .9rem; bottom: .8rem; font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+
+  .cal { grid-column: 1 / -1; position: relative; font-size: .7rem; }
+  .cal__months, .cal__row { display: grid; grid-template-columns: var(--label-w) 1fr; align-items: center; }
+  .cal { --label-w: clamp(84px, 11vw, 150px); }
+  .cal__months .ticks { display: grid; grid-template-columns: repeat(46, 1fr); color: var(--sc-ink-soft); letter-spacing: .1em; text-transform: uppercase; }
+  .cal__months .ticks span { white-space: nowrap; }
+  .cal__row { margin-top: 5px; }
+  .cal__row > span { color: rgba(244,242,236,.8); letter-spacing: .05em; padding-right: .8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cal__cells { display: grid; grid-template-columns: repeat(46, 1fr); gap: 2px; height: clamp(9px, 1.6vh, 15px); }
+  .cal__cells i { border-radius: 2px; background: rgba(244,242,236,.05); transition: background-color .35s var(--sc-ease-out), box-shadow .35s; }
+  .cal__cells i.w { background: rgba(141,198,63,.16); }
+  .cal__cells i.w.lit { background: var(--sc-accent); }
+  .cal__row[data-kind="date"] i.w.lit { background: #c9874a; }
+  .cal__row[data-kind="pome"] i.w.lit { background: #d9584c; }
+  .cal__track { position: absolute; top: 0; bottom: 0; left: var(--label-w); right: 0; pointer-events: none; }
+  .cal__xmas { position: absolute; top: -4px; bottom: -6px; left: calc(6 / 46 * 100%); width: calc(2 / 46 * 100%); border-radius: 3px; background: rgba(242,196,109,.08); border: 1px dashed rgba(242,196,109,.35); transition: background-color .4s, border-color .4s; }
+  .season.is-xmas .cal__xmas { background: rgba(242,196,109,.2); border-color: var(--gold-light); border-style: solid; }
+  .cal__head { position: absolute; top: -10px; bottom: -10px; width: 2px; margin-left: -1px; background: var(--sc-ink); box-shadow: 0 0 0 4px rgba(244,242,236,.08); left: 0; will-change: left; }
+  .cal__head::before { content: ""; position: absolute; top: -5px; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--sc-ink); }
+  @media (max-width: 860px) {
+    .season__grid { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 5.2rem; }
+    .season__line { min-height: 6.2em; font-size: 1rem; margin-top: .8rem; }
+    .season__week b { font-size: 4.6rem; }
+    .cal { font-size: .58rem; --label-w: 84px; }
+    .cal__months .ticks span:nth-child(even) { visibility: hidden; }
+  }
+
+  /* ---------- 5 services: paper again ---------- */
+  .services { background: var(--paper); color: var(--paper-ink); position: relative; z-index: 2; overflow: hidden; }
+  .services__top { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; }
+  .services h2 { font-size: clamp(2.3rem, 4.4vw, 4.2rem); line-height: 1.04; letter-spacing: -.015em; }
+  .services__intro { font-size: 1.1rem; line-height: 1.7; color: var(--paper-soft); max-width: 34rem; }
+  .svc-list { margin: clamp(3rem, 7vh, 5rem) 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line-dark); }
+  .svc-list li { padding: 1.8rem 2rem 2.2rem 0; border-bottom: 1px solid var(--line-dark); }
+  .svc-list li:not(:nth-child(3n+1)) { padding-left: 2rem; border-left: 1px solid var(--line-dark); }
+  .svc-list svg { width: 28px; height: 28px; color: #5a8a1f; }
+  .svc-list h3 { margin: 1.1rem 0 0; font: 400 1.45rem/1.2 var(--sc-font-display); }
+  .svc-list p { margin: .55rem 0 0; color: var(--paper-soft); line-height: 1.6; font-size: .98rem; }
+  .packhouse-wrap { margin-top: clamp(4rem, 9vh, 7rem); position: relative; }
+  .packhouse { position: relative; height: clamp(360px, 62vh, 640px); border-radius: 4px; overflow: hidden; }
+  .packhouse > div { position: absolute; inset: -12% 0; }
+  .packhouse img { width: 100%; height: 100%; object-fit: cover; }
+  .packhouse__note {
+    position: absolute; z-index: 2; left: clamp(1rem, 3vw, 2.5rem); bottom: clamp(1rem, 3vw, 2.5rem); max-width: 30rem;
+    background: rgba(243,241,234,.94); color: var(--paper-ink); padding: 1.6rem 1.8rem; border-radius: 4px; box-shadow: 0 24px 50px -20px rgba(0,0,0,.45);
+  }
+  .packhouse__note b { display: block; font: 400 1.5rem/1.2 var(--sc-font-display); }
+  .packhouse__note p { margin: .6rem 0 0; color: var(--paper-soft); line-height: 1.6; font-size: .95rem; }
+  .audits { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  .audits span { font-size: .72rem; letter-spacing: .14em; font-weight: 700; padding: .45rem .7rem; border: 1px solid var(--line-dark); border-radius: 999px; }
+  .brands { margin-top: clamp(4rem, 9vh, 7rem); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .brands h3 { font: 400 clamp(1.9rem, 3vw, 2.8rem)/1.1 var(--sc-font-display); margin: 0; }
+  .brands p { margin-top: 1.1rem; color: var(--paper-soft); line-height: 1.7; font-size: 1.05rem; }
+  .brands__stack { position: relative; height: clamp(300px, 44vw, 520px); }
+  .brands__stack figure { position: absolute; margin: 0; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(28,32,29,.6); background: #fff; }
+  .brands__stack img { width: 100%; height: 100%; object-fit: cover; }
+  .brands__stack .b1 { inset: 0 18% 26% 0; }
+  .brands__stack .b2 { inset: 34% 0 0 30%; border: 8px solid var(--paper); }
+  @media (max-width: 860px) {
+    .services__top, .brands { grid-template-columns: 1fr; }
+    .svc-list { grid-template-columns: 1fr; }
+    .svc-list li, .svc-list li:not(:nth-child(3n+1)) { padding: 1.5rem 0; border-left: 0; }
+    .packhouse__note { right: 1rem; }
+  }
+
+  /* ---------- 6 people: layered collage ---------- */
+  .people { position: relative; overflow: hidden; background: #0d100e; }
+  .people__inner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+  .people blockquote { margin: 0; font: 300 clamp(2.4rem, 4.6vw, 4.4rem)/1.05 var(--sc-font-display); letter-spacing: -.015em; }
+  .people blockquote em { color: var(--sc-accent); }
+  .people__body { margin-top: 1.8rem; color: var(--sc-ink-soft); font-size: 1.06rem; line-height: 1.7; max-width: 32rem; }
+  .pillars { margin: 2.2rem 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 2rem; max-width: 30rem; }
+  .pillars li { display: flex; gap: .7rem; align-items: center; font-size: .98rem; }
+  .pillars svg { width: 18px; height: 18px; color: var(--sc-accent); flex: none; }
+  .collage { position: relative; height: clamp(520px, 84vh, 860px); }
+  .collage figure { position: absolute; margin: 0; overflow: hidden; border-radius: 4px; box-shadow: 0 40px 70px -35px rgba(0,0,0,.95); }
+  .collage img { width: 100%; height: 100%; object-fit: cover; }
+  .collage .c1 { inset: 6% 0 30% 8%; }
+  .collage .c2 { width: 46%; height: 34%; left: 0; bottom: 6%; border: 6px solid #0d100e; }
+  .collage .c3 { width: 38%; height: 30%; right: 4%; bottom: 0; border: 6px solid #0d100e; }
+  @media (max-width: 860px) { .people__inner { grid-template-columns: 1fr; } .collage { height: 560px; } }
+
+  /* ---------- 7 close ---------- */
+  .close .sc-stage { display: flex; flex-direction: column; }
+  .close__bg { position: absolute; inset: 0; }
+  .close__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: saturate(.9) brightness(.55); transform: scale(calc(1.1 - var(--sc-p, 0) * .06)); }
+  .close__bg::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(520px circle at calc(var(--sc-mx, .5) * 100%) calc(var(--sc-my, .4) * 100%), rgba(141,198,63,.14), transparent 60%),
+      linear-gradient(0deg, rgba(10,12,11,.97) 0%, rgba(10,12,11,.55) 55%, rgba(10,12,11,.75) 100%);
+  }
+  .close__inner { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 6rem var(--sc-gutter) 1rem; max-width: var(--sc-maxw); margin-inline: auto; width: 100%; }
+  .close h2 { font-size: clamp(2.6rem, 5.4vw, 5.2rem); line-height: 1.02; letter-spacing: -.02em; max-width: 15ch; }
+  .paths { margin-top: clamp(2rem, 5vh, 3.4rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 56rem; }
+  .path { display: flex; flex-direction: column; gap: .7rem; padding: 1.6rem 1.7rem; border-radius: 6px; text-decoration: none; background: rgba(244,242,236,.05); border: 1px solid rgba(244,242,236,.14); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .35s, border-color .35s, transform .35s var(--sc-ease-out); }
+  .path:hover { background: rgba(244,242,236,.09); border-color: rgba(141,198,63,.6); transform: translateY(-3px); }
+  .path small { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--sc-accent); font-weight: 700; }
+  .path b { font: 400 1.5rem/1.2 var(--sc-font-display); }
+  .path span { color: var(--sc-ink-soft); line-height: 1.55; font-size: .96rem; }
+  .path i { margin-top: .4rem; font-style: normal; font-weight: 700; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; display: inline-flex; gap: .5rem; align-items: center; }
+  .path i svg { width: 1rem; height: 1rem; }
+  .markets { margin-top: 1.8rem; color: var(--sc-ink-soft); font-size: .95rem; }
+  .markets b { color: var(--sc-ink); font-weight: 400; }
+  .foot { position: relative; z-index: 2; border-top: 1px solid var(--line-light); padding: 1.3rem var(--sc-gutter) calc(1.3rem + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: .8rem 2.4rem; align-items: center; justify-content: space-between; font-size: .82rem; color: var(--sc-ink-soft); }
+  .foot img { height: 30px; width: auto; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--sc-ink); }
+  .foot__links { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; }
+  @media (max-width: 760px) {
+    .paths { grid-template-columns: 1fr; }
+    .path { padding: 1.2rem 1.3rem; }
+    .path span { display: none; }
+    .close__inner { padding-top: 5rem; }
+    .foot { font-size: .74rem; }
+    .foot__links a:nth-child(n+3) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .season__line .flip { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<span data-sc-progress></span>
+<div class="sc-grain" aria-hidden="true"></div>
+
+<header class="site-bar" id="bar">
+  <a class="site-bar__mark" href="#top" aria-label="Southern Cross Marketing and Management, home">
+    <img src="assets/logo-dark.png" alt="Southern Cross Marketing &amp; Management" width="380" height="77">
+  </a>
+  <nav aria-label="Main">
+    <a href="#story">Our story</a>
+    <a href="#producers">Producers</a>
+    <a href="#season">The season</a>
+    <a href="#services">Services</a>
+    <a href="#people">People</a>
+  </nav>
+  <a class="btn btn--solid" href="#partner">Partner with SCMM</a>
+</header>
+
+<main id="top">
+
+  <!-- 1 · RECOGNITION: layered hero. Back photo, sun, copy, foreground fruit. -->
+  <section class="hero" data-sc-act="pin" data-sc-span="1.5" data-sc-drift="#111412">
+    <div data-sc-stage>
+      <div class="hero__plane hero__sky" data-sc-parallax="-0.4" aria-hidden="true"></div>
+      <div class="hero__plane hero__back" data-sc-parallax="-1.2">
+        <div class="hero__land"><img src="assets/bg9.webp" alt="Table grape vineyards beneath the red hills of the Northern Cape, along the Orange River" width="1920" height="662" fetchpriority="high"></div>
+      </div>
+      <div class="hero__plane hero__sun" aria-hidden="true"></div>
+      <div class="hero__plane hero__shade" aria-hidden="true"></div>
+
+      <div class="hero__copy" data-sc-cue="0 0.7 0">
+        <h1 class="sc-display" data-sc-kinetic="lines">Orange River fruit, for the world's <em>finest tables.</em></h1>
+        <p>Grower-led marketing and export for South African table grapes and dates. Three decades of growing it, packing it and selling it ourselves.</p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="#partner">Partner with SCMM <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--ghost" href="#season">See our season</a>
+        </div>
+      </div>
+
+      <div class="hero__fruit hero__fruit--grapes" data-sc-parallax="-3.2" aria-hidden="true">
+        <img src="assets/cut-grapes.webp" alt="" width="743" height="546">
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · TURN: the 1994 story, on paper -->
+  <section class="story sc-section" id="story" data-sc-act="flow">
+    <div class="sc-wrap">
+      <div>
+        <p class="story__label" data-sc-in>Since 1994</p>
+        <h2 class="sc-display" data-sc-in>We farmed it first. Then we learned to <em>sell it to the world.</em></h2>
+        <div class="story__body" data-sc-in data-sc-stagger="90">
+          <p>Until 1994, every table grape South Africa exported had to leave through a single channel. Southern Farms saw the value of doing it differently, built its own marketing and logistics, and became <strong>the first table grape grower-exporter in South Africa.</strong></p>
+          <p>In 2013 that experience became Southern Cross Marketing &amp; Management, under the direction of Chris Steenkamp. Its purpose is simple: let like-minded independent producers benefit from the relationships, vision and expertise it took decades to build.</p>
+          <p>We are still independent. And service excellence is still a given, not a goal.</p>
+        </div>
+        <div class="timeline" data-sc-in data-sc-stagger="110">
+          <div><b>1994</b><span>Southern Farms becomes the first grower-exporter</span></div>
+          <div><b>1995</b><span>First purpose-designed table grape farm on the Orange River</span></div>
+          <div><b>2013</b><span>SCMM opens to independent growers</span></div>
+        </div>
+      </div>
+      <div class="story__media">
+        <figure class="story__frame story__frame--a" data-sc-reveal="up" data-sc-reveal-at="0.12 0.5">
+          <img src="assets/org1.webp" alt="Ripe red table grapes hanging in the vineyard canopy" width="1920" height="662" loading="lazy" style="object-position: 30% 50%">
+          <figcaption>Southern Farms, Orange River</figcaption>
+        </figure>
+        <figure class="story__frame story__frame--b" data-sc-parallax="-1.3">
+          <img src="assets/org3.webp" alt="The entrance gate to the Orange Falls farm" width="1920" height="662" loading="lazy" style="object-position: 50% 60%">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · RANGE: the stable, a lateral rail -->
+  <section class="producers" id="producers" data-sc-act="pan" data-sc-span="3" data-sc-drift="#111412">
+    <div data-sc-stage>
+      <div class="rail" data-sc-pan="0.04">
+        <div class="rail__lead">
+          <h2 class="sc-display">One stable. The whole Southern African season.</h2>
+          <p>From the hot, early Orange River to the cool valleys of the Western Cape, our own farms and partner growers keep fruit moving from November into spring.</p>
+        </div>
+        <article class="farm">
+          <div class="farm__img" data-sc-tilt="5"><img src="assets/new_southernfarms.webp" alt="Southern Farms vineyards on the Orange River" loading="lazy"><span class="farm__where">Schuitdrift · Orange River</span></div>
+          <h3>Southern Farms</h3>
+          <p>The largest producer in the stable, growing some of the earliest table grapes in Southern Africa. Now planting toward one of the largest date plantations in the Southern Hemisphere.</p>
+          <p class="farm__cert">BRC · GlobalGAP · SIZA</p>
+        </article>
+        <article class="farm">
+          <div class="farm__img" data-sc-tilt="5"><img src="assets/new_orangefalls.webp" alt="Grape vines in the rows at Orange Falls" loading="lazy"><span class="farm__where">Augrabies · Northern Cape</span></div>
+          <h3>Orange Falls</h3>
+          <p>The original farm in the group, a pioneer of table grapes along the Orange River, and where our reputation for excellence began.</p>
+          <p class="farm__cert">BRC · GlobalGAP · SIZA</p>
+        </article>
+        <article class="farm">
+          <div class="farm__img" data-sc-tilt="5"><img src="assets/new_trawal.webp" alt="The Trawal Fresh Fruit Co. packhouse" loading="lazy"><span class="farm__where">Olifants River</span></div>
+          <h3>Trawal Fresh Fruit Co.</h3>
+          <p>Once independent, now part of the stable. It extends our international supply by a further three months, and has focused on raisins since 2019.</p>
+          <p class="farm__cert">BRC certified</p>
+        </article>
+        <article class="farm">
+          <div class="farm__img" data-sc-tilt="5"><img src="assets/new_independentgrowers.webp" alt="Partner grower vineyards in a Western Cape valley" loading="lazy"><span class="farm__where">Olifants · Berg · Hex River · Porterville</span></div>
+          <h3>Partner growers</h3>
+          <p>Independent growers who farm the way we do. Together we cover the entire Southern African table grape season.</p>
+          <p class="farm__cert">Room for growers like you</p>
+        </article>
+        <article class="farm">
+          <div class="farm__img" data-sc-tilt="5"><img src="assets/new_eve-brand.webp" alt="Apple orchards at Eve Brand Farms" loading="lazy"><span class="farm__where">Pome fruit · Western Cape</span></div>
+          <h3>Eve Brand Farms</h3>
+          <p>A BEE empowerment venture since 2002, growing and exporting apples and pears with first rights to some of the best new varieties in South Africa.</p>
+          <p class="farm__cert">GlobalGAP</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · PEAK + SIGNATURE: the scroll is the harvest calendar -->
+  <section class="season" id="season" data-sc-act="pin" data-sc-span="4.2" data-sc-drift="#121612">
+    <div data-sc-stage>
+      <div class="season__grid">
+        <div class="season__readout">
+          <p class="season__kicker">The SCMM supply calendar</p>
+          <div class="season__week" aria-live="polite"><b id="wk">Week 45</b><span id="mo">November</span></div>
+          <p class="season__line" id="line"><span class="flip">The first white seedless grapes are cut on the Orange River, among the earliest in Southern Africa.</span></p>
+          <p class="season__stamp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg> On shelf before Christmas</p>
+        </div>
+        <div class="season__visual" id="visual">
+          <figure class="on" data-from="0"><img class="photo" src="assets/new_table.webp" alt="White seedless table grapes on the vine" loading="lazy"><figcaption>White seedless</figcaption></figure>
+          <figure data-from="3"><img class="photo" src="assets/new_red.webp" alt="Red seedless table grapes on the vine" loading="lazy"><figcaption>Red seedless</figcaption></figure>
+          <figure data-from="6"><img class="photo" src="assets/grape-brands-2022.webp" alt="SCMM branded table grape export cartons" loading="lazy" style="object-fit:contain;background:#f3f1ea;padding:4%"><figcaption style="color:#5d625b">Our brands, ready for retail</figcaption></figure>
+          <figure data-from="8"><img class="photo" src="assets/new_black.webp" alt="Black seedless table grapes" loading="lazy"><figcaption>Black seedless</figcaption></figure>
+          <figure data-from="12"><img class="cut" src="assets/cut-medjool.webp" alt="Medjool dates" loading="lazy"><figcaption>Medjool</figcaption></figure>
+          <figure data-from="21"><img class="cut" src="assets/cut-zamli.webp" alt="Zamli dates" loading="lazy"><figcaption>Zamli</figcaption></figure>
+          <figure data-from="28"><img class="photo" src="assets/new_apples.webp" alt="A red apple on the branch" loading="lazy"><figcaption>Eve Brand apples</figcaption></figure>
+        </div>
+
+        <div class="cal" id="cal" role="img" aria-label="Supply calendar. White seedless grapes weeks 45 to 9, red seedless 46 to 14, black seedless 48 to 9, Medjool dates 5 to 17, Zamli dates 14 to 26, apples 6 to 38, pears 3 to 16.">
+          <div class="cal__months"><span></span><div class="ticks" id="ticks"></div></div>
+          <div id="rows"></div>
+          <div class="cal__track" aria-hidden="true"><div class="cal__xmas"></div><div class="cal__head" id="head"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · SUBSTANCE: what a grower gets -->
+  <section class="services sc-section" id="services" data-sc-act="flow">
+    <div class="sc-wrap">
+      <div class="services__top">
+        <h2 class="sc-display" data-sc-in>Everything between the vine and the shelf.</h2>
+        <p class="services__intro" data-sc-in>You grow the fruit. We bring the buyer relationships, the brands and the back office that took us decades to build, so your fruit reaches the market the way it left the farm.</p>
+      </div>
+
+      <ul class="svc-list" data-sc-in data-sc-stagger="80">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M12 12c0-4 3-7 8-7 0 5-3 7-8 7z"/><path d="M12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5z"/></svg>
+          <h3>Farm &amp; asset management</h3><p>Operational management, planning and implementation on the farm.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+          <h3>Marketing</h3><p>Identifying trends, developing new markets and building strong brands.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>
+          <h3>Export</h3><p>Lasting buyer relationships, respected brands and commitments delivered.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+          <h3>Financial services</h3><p>Financial management, support and advice for growers in the group.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16h13V6H2zM15 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+          <h3>Logistical support</h3><p>Coordinating cold chain, shipping and delivery to markets across the world.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          <h3>Technical expertise</h3><p>Innovative practices and quality management, from block to carton.</p>
+        </li>
+      </ul>
+
+      <div class="packhouse-wrap">
+      <div class="packhouse" data-sc-reveal="iris" data-sc-reveal-at="0.1 0.42">
+        <div data-sc-parallax="-1.4"><img src="assets/bg10.webp" alt="Inside an SCMM packhouse: rows of packing stations under bright lights" loading="lazy"></div>
+      </div>
+        <div class="packhouse__note" data-sc-in>
+          <b>Audited for the shelves that matter.</b>
+          <p>Our farms hold the food safety, good agricultural practice and ethical trade certifications that UK and European retailers require.</p>
+          <div class="audits"><span>BRC</span><span>GLOBALG.A.P.</span><span>SIZA</span></div>
+        </div>
+      </div>
+
+      <div class="brands">
+        <div data-sc-in>
+          <h3>Brands that earn a premium.</h3>
+          <p>Our own brands and our customers' bespoke packaging meet international regulations and standards. Over twenty years they have built a reputation for fruit of the highest quality, and a premium in our key markets.</p>
+        </div>
+        <div class="brands__stack">
+          <figure class="b1" data-sc-parallax="0.6"><img src="assets/date-brands-1-2022.webp" alt="SCMM date brands: SunCrest, Pride and Southern Farms packaging" loading="lazy" style="object-position: 0 50%"></figure>
+          <figure class="b2" data-sc-parallax="-1.1"><img src="assets/grape-brands-2022.webp" alt="SCMM table grape export cartons" loading="lazy" style="object-fit:contain"></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · WARMTH: people, layered at three depths -->
+  <section class="people sc-section" id="people" data-sc-act="flow">
+    <div class="sc-wrap people__inner">
+      <div>
+        <blockquote class="sc-display" data-sc-in>Our people are our <em>biggest asset.</em></blockquote>
+        <p class="people__body" data-sc-in>We grow the highest quality fruit in a sustainable way, protecting the area's natural resources. And no effort is spared building the community around it, so the people who invest in our business thrive with it.</p>
+        <ul class="pillars" data-sc-in data-sc-stagger="70">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>Well-designed housing</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5h16v14zM8 9h8M8 13h5"/></svg>On-going staff training</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg>Children's schooling</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-8-5-8-11a5 5 0 019-3 5 5 0 019 3c0 6-8 11-10 11z"/></svg>Health care</li>
+        </ul>
+      </div>
+      <div class="collage">
+        <figure class="c1" data-sc-reveal="left" data-sc-reveal-at="0.12 0.45"><img src="assets/pro3.webp" alt="Smiling packhouse team in blue overalls and yellow caps, packing grapes" loading="lazy" style="object-position: 30% 40%"></figure>
+        <figure class="c2" data-sc-parallax="-1.4"><img src="assets/pro4.webp" alt="Harvest team in the vineyard with crates of grapes" loading="lazy"></figure>
+        <figure class="c3" data-sc-parallax="-2.6"><img src="assets/social3.webp" alt="A community playground built for farm families" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · COMMITMENT: one decision, two doors -->
+  <section class="close" id="partner" data-sc-act="pin" data-sc-span="1.15" data-sc-drift="#0b0d0c">
+    <div data-sc-stage data-sc-spotlight>
+      <div class="close__bg" aria-hidden="true"><img src="assets/bg3.webp" alt="" loading="lazy"></div>
+      <div class="close__inner">
+        <h2 class="sc-display" data-sc-cue="0.02" data-sc-kinetic="lines">Your fruit. Our decades of export. <em>One partnership.</em></h2>
+        <div class="paths" data-sc-cue="0.05">
+          <a class="path" href="mailto:info@southerncrossmm.co.za?subject=Grower%20enquiry%3A%20partnering%20with%20SCMM" data-sc-magnet="0.12">
+            <small>For growers</small>
+            <b>Bring your fruit to market with us.</b>
+            <span>Independent table grape, date and pome growers who want export, marketing and back-office support from grower-exporters.</span>
+            <i>Partner with SCMM <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+          </a>
+          <a class="path" href="mailto:info@southerncrossmm.co.za?subject=Buyer%20enquiry%3A%20SCMM%20season%20programme" data-sc-magnet="0.12">
+            <small>For buyers</small>
+            <b>Plan your season programme.</b>
+            <span>Retailers and importers looking for early, audited South African grapes and dates, in our brands or your bespoke packaging.</span>
+            <i>Talk to our export team <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i>
+          </a>
+        </div>
+        <p class="markets" data-sc-cue="0.08">Supplying <b>the United Kingdom, Europe and Scandinavia</b> from Stellenbosch and the Orange River.</p>
+      </div>
+      <footer class="foot">
+        <img src="assets/logo-dark.png" alt="Southern Cross Marketing &amp; Management" width="380" height="77" loading="lazy">
+        <div class="foot__links">
+          <a href="tel:+27218832408">+27 (0)21 883 2408</a>
+          <a href="mailto:info@southerncrossmm.co.za">info@southerncrossmm.co.za</a>
+          <span>101MS, Mill Square, 12 Plein Street, Stellenbosch</span>
+          <a href="https://www.facebook.com/Southern-Cross-Marketing-Management-SCMM-1610537852553577/" rel="noopener" target="_blank">Facebook</a>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<script src="scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
+<script>
+/* Header turns solid once the hero has started to move. */
+(function () {
+  var bar = document.getElementById('bar');
+  function onScroll() { bar.classList.toggle('is-solid', window.scrollY > window.innerHeight * 0.35); }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+
+/* SIGNATURE: the scroll is the harvest calendar.
+   Real windows from southerncrossmm.co.za/production-calendar.php. */
+(function () {
+  var act = document.getElementById('season');
+  var WEEKS = []; for (var w = 45; w <= 52; w++) WEEKS.push(w); for (w = 1; w <= 38; w++) WEEKS.push(w);
+  var N = WEEKS.length; // 46
+  function span(a, b) { var s = []; var i = WEEKS.indexOf(a), j = WEEKS.indexOf(b); for (var k = i; k <= j; k++) s.push(k); return s; }
+  var ROWS = [
+    { name: 'White seedless', kind: 'grape', on: span(45, 9) },
+    { name: 'Red seedless',   kind: 'grape', on: span(46, 14) },
+    { name: 'Black seedless', kind: 'grape', on: span(48, 9) },
+    { name: 'Medjool dates',  kind: 'date',  on: span(5, 17) },
+    { name: 'Zamli dates',    kind: 'date',  on: span(14, 26) },
+    { name: 'Apples',         kind: 'pome',  on: span(6, 38) },
+    { name: 'Pears',          kind: 'pome',  on: span(3, 16) }
+  ];
+  var PHASES = [
+    { from: 0,  text: 'The first white seedless grapes are cut on the Orange River, among the earliest in Southern Africa.' },
+    { from: 3,  text: 'Red and black seedless follow. Packed to order, cooled, and on the water to the UK and Europe.' },
+    { from: 6,  text: 'On UK, European and Scandinavian shelves for Christmas, when returns are at their premium.', xmas: true },
+    { from: 8,  text: 'Partner growers in the Olifants, Berg and Hex River Valleys carry the grape season on.' },
+    { from: 12, text: 'Medjool dates from Southern Farms, set to become one of the largest date plantations in the Southern Hemisphere.' },
+    { from: 21, text: 'Zamli dates arrive as the last red seedless of the season ships.' },
+    { from: 28, text: 'Eve Brand Farms apples carry the programme through winter, into September.' }
+  ];
+  var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function monthOf(wk) { var d = new Date(Date.UTC(2025, 0, 1 + (wk - 1) * 7 + 3)); return d.getUTCMonth(); }
+
+  // build the grid
+  var ticks = document.getElementById('ticks'), rows = document.getElementById('rows');
+  var lastM = -1;
+  WEEKS.forEach(function (wk) { var s = document.createElement('span'); var m = monthOf(wk); if (m !== lastM) { s.textContent = MONTHS[m]; lastM = m; } ticks.appendChild(s); });
+  var cellRows = ROWS.map(function (r) {
+    var row = document.createElement('div'); row.className = 'cal__row'; row.dataset.kind = r.kind;
+    var lab = document.createElement('span'); lab.textContent = r.name; row.appendChild(lab);
+    var cells = document.createElement('div'); cells.className = 'cal__cells';
+    var list = [];
+    for (var i = 0; i < N; i++) { var c = document.createElement('i'); if (r.on.indexOf(i) > -1) c.className = 'w'; cells.appendChild(c); list.push(c); }
+    row.appendChild(cells); rows.appendChild(row); return list;
+  });
+
+  // scroll -> week index, with the Christmas weeks given the most room (the peak)
+  var KEYS = [[0, 0], [0.10, 3], [0.20, 5.6], [0.44, 7.9], [0.56, 12], [0.70, 21], [0.84, 30], [1, 45]];
+  function mapP(p) {
+    for (var k = 1; k < KEYS.length; k++) {
+      if (p <= KEYS[k][0]) { var a = KEYS[k - 1], b = KEYS[k]; return a[1] + (b[1] - a[1]) * (p - a[0]) / (b[0] - a[0]); }
+    }
+    return 45;
+  }
+
+  var head = document.getElementById('head'), wkEl = document.getElementById('wk'), moEl = document.getElementById('mo'), line = document.getElementById('line');
+  var figs = Array.prototype.slice.call(document.querySelectorAll('#visual figure'));
+  var lastIdx = -1, lastPhase = -1, ticking = false;
+
+  function render() {
+    ticking = false;
+    var r = act.getBoundingClientRect(), vh = innerHeight;
+    var p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - vh)));
+    var f = mapP(p), idx = Math.min(N - 1, Math.floor(f));
+    head.style.left = ((f + 0.5) / N * 100) + '%';
+    if (idx === lastIdx) return;
+    lastIdx = idx;
+    var wk = WEEKS[idx];
+    wkEl.textContent = 'Week ' + wk;
+    moEl.textContent = LONG[monthOf(wk)];
+    cellRows.forEach(function (list) { for (var i = 0; i < N; i++) list[i].classList.toggle('lit', i <= idx); });
+    var ph = 0; for (var k = 0; k < PHASES.length; k++) if (idx >= PHASES[k].from) ph = k;
+    act.classList.toggle('is-xmas', !!PHASES[ph].xmas);
+    if (ph !== lastPhase) {
+      lastPhase = ph;
+      line.innerHTML = '<span class="flip">' + PHASES[ph].text + '</span>';
+      var on = 0; figs.forEach(function (fg, i) { if (idx >= +fg.dataset.from) on = i; });
+      figs.forEach(function (fg, i) { fg.classList.toggle('on', i === on); });
+    }
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(render); } }
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); render();
+})();
+</script>
+</body>
+</html>
